@@ -47,11 +47,19 @@
 
 	};
 
+	programs.gh = {
+  		enable = true;
+  		extensions = with pkgs; [
+    			gh-dash             # dashboard
+    			gh-markdown-preview # Render markdown in terminal
+  		];
+	};
+
+
 
 	home.packages = with pkgs; [
 		brave
 		obsidian
-		rclone
 		proton-authenticator
 		thunderbird
 		pixieditor
@@ -59,6 +67,9 @@
 		qbittorrent
 		vlc
 		anki
+		_7zz
+		syncthing
+		(pkgs.callPackage ./verso-reader.nix { })
 
 		# audio interface
 		guitarix
@@ -71,7 +82,6 @@
 
 		# CLI & Shell
 		tmux
-		gh
 		yazi
 		starship
 		wl-clipboard
@@ -89,6 +99,7 @@
 		ollama
 		openclaw
 		pkgs-unstable.pi-coding-agent
+		pkgs-unstable.litellm
 
 		# PDF, CBZ, DJVU viewer
 		( zathura.override {

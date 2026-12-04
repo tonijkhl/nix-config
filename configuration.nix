@@ -27,14 +27,14 @@
     		# acceleration = "cuda"; # or "rocm"
   	};
 
-nix.settings = {
-  substituters = [
-    "https://cache.nixos.org"
-  ];
-  trusted-public-keys = [
-    "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-  ];
-};
+	nix.settings = {
+  		substituters = [
+    			"https://cache.nixos.org"
+  		];
+  		trusted-public-keys = [
+    			"cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+  		];
+	};
 
 	security.rtkit.enable = true;
 	services.pipewire = {
@@ -47,6 +47,9 @@ nix.settings = {
 		# force jack
 		wireplumber.enable = true;
 	};
+
+	# n8n
+	services.n8n.enable = true;
 
 	# TTL packets number change
 	boot.kernel.sysctl = {
