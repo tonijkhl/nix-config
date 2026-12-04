@@ -7,7 +7,7 @@
 
 	home.username = "toni";
 	home.homeDirectory = "/home/toni";
-	home.stateVersion = "26.05";
+	home.stateVersion = "26.11";
 
 	programs.git = {
 		enable = true;
