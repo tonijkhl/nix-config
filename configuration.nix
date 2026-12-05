@@ -27,22 +27,12 @@
     		# acceleration = "cuda"; # or "rocm"
   	};
 
-	nix.settings = {
-  		substituters = [
-    			"https://cache.nixos.org"
-  		];
-  		trusted-public-keys = [
-    			"cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-  		];
-	};
-
 	security.rtkit.enable = true;
 	services.pipewire = {
 		enable = true;
 		alsa.enable = true;
 		alsa.support32Bit = true;
 		pulse.enable = true;
-		jack.enable = true;
 
 		# force jack
 		wireplumber.enable = true;
@@ -99,17 +89,12 @@
 		ghostty
 
 		# desktop shell
-		noctalia-shell
+		noctalia
 		xwayland-satellite
 
 		# cursor
 		adwaita-icon-theme
-
-		# sddm dependencies
-		kdePackages.qt5compat
-		kdePackages.qtdeclarative
-		kdePackages.qtsvg
-
+		
 		# phone webcam
 		scrcpy
 		droidcam
@@ -125,12 +110,6 @@
 
 		# monitor brightness
 		ddcutil
-
-
-		(runCommand "noctalia-sddm-theme" {} ''
-			mkdir -p $out/share/sddm/themes
-			cp -r ${inputs.noctalia-sddm} $out/share/sddm/themes/noctalia-sddm
-		'')
  	];
 
 	# phone webcam
@@ -156,31 +135,18 @@
 
 	programs.niri.enable = true;
 
-	# sddm Configuration
-	# environment.etc."share/sddm/themes/noctalia-sddm".source = inputs.noctalia-sddm;
-
-	services.displayManager.sddm = {
-		enable = true;
-		wayland.enable = true;
-		wayland.compositor = "kwin";
-
-		theme = "noctalia-sddm";
-		
-		package = pkgs.kdePackages.sddm;
-
-		extraPackages = with pkgs.kdePackages; [
-    			qt5compat # Provides Qt5 graphical compatibility in Qt6 SDDM
-    			qtdeclarative
-    			qtsvg
-  		];
-
-		settings = {
-			Theme = {
-				CursorTheme = "Adwaita";  
-			};
+	# noctalia-greeter Configuration
+	services.displayManager.noctalia-greeter = {
+  		enable = true;
+  		cursorTheme = {
+    			package = pkgs.adwaita-icon-theme;
+    			name = "Adwaita";
+  		};
+  		settings = {
+    		cursor.size = 24;
+			keyboard.layout = "us";
 		};
 	};
-
 
 	fonts.packages = with pkgs; [
 		nerd-fonts.jetbrains-mono

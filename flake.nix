@@ -9,11 +9,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    noctalia-sddm = {
-      url = "github:mahaveergurjar/sddm?ref=noctalia";
-      flake = false;
-    };
-
     nix-openclaw.url = "github:openclaw/nix-openclaw";
   };
 

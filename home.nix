@@ -7,7 +7,7 @@
 
 	home.username = "toni";
 	home.homeDirectory = "/home/toni";
-	home.stateVersion = "26.11";
+	home.stateVersion = "26.05";
 
 	programs.git = {
 		enable = true;
@@ -18,9 +18,6 @@
 
 			user.name = "toni";
 			user.email = "tonilopez0199@gmail.com";
-
-			credential."https://github.com".helper = "${pkgs.gh}/bin/gh auth git-credential";
-			credential."https://gist.github.com".helper = "${pkgs.gh}/bin/gh auth git-credential";
 		};
 		
 		ignores = [
@@ -69,7 +66,7 @@
 		anki
 		_7zz
 		syncthing
-		(pkgs.callPackage ./verso-reader.nix { })
+		(pkgs.callPackage ./features/verso-reader.nix { })
 
 		# audio interface
 		guitarix
@@ -112,6 +109,7 @@
 	];
 
 	home.pointerCursor = {
+		enable = true;
 		package = pkgs.bibata-cursors;
 		name = "Bibata-Rainbow-Modern";
 		size = 24;
